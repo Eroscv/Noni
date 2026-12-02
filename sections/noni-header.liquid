@@ -35,10 +35,10 @@
         <li><a href="/pages/conjuntos">Conjuntos</a></li>
       </ul></div>
       <div><h4>Por cor</h4><ul>
-        {%- for h in 'preto,branco,esmeralda,mascavo' split: ',' -%}
-          {%- assign col = collections[h] -%}
+        {%- assign cores_mega = 'preto,branco,esmeralda,mascavo' | split: ',' -%}
+        {%- for h in cores_mega -%}
           {%- capture hex %}{% render 'noni-color', name: h %}{% endcapture -%}
-          <li><a href="/collections/{{ h }}"><span class="dot" style="background:{{ hex | strip }}"></span>{{ col.title | default: h | capitalize }}</a></li>
+          <li><a href="/collections/{{ h }}"><span class="dot" style="background:{{ hex | strip }}"></span>{{ collections[h].title | default: h | capitalize }}</a></li>
         {%- endfor -%}
       </ul></div>
       <div><h4>Ajuda</h4><ul>
@@ -55,7 +55,7 @@
 {
   "name": "Cabeçalho",
   "settings": [
-    { "type": "header", "content": "Barra de avisos (textos provisórios do protótipo — validar com a Noni)" },
+    { "type": "header", "content": "Barra de avisos (provisório)" },
     { "type": "text", "id": "bar_1", "label": "Aviso 1", "default": "Frete grátis acima de R$ 499" },
     { "type": "text", "id": "bar_2", "label": "Aviso 2", "default": "Primeira troca grátis em até 30 dias" },
     { "type": "text", "id": "bar_3", "label": "Aviso 3", "default": "Pix com 5% off" },

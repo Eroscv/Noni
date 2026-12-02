@@ -28,7 +28,8 @@
         <a href="/collections/all">Ver tudo</a><a href="/collections/tops">Tops</a><a href="/collections/leggings">Leggings</a><a href="/collections/shorts">Shorts</a><a href="/collections/jaquetas">Jaquetas</a><a href="/collections/acessorios">Acessórios</a></details>
       <a href="/pages/conjuntos">Conjuntos</a>
       <details><summary>Por cor <span>+</span></summary><div>
-        {%- for h in 'preto,branco,esmeralda,mascavo' split: ',' -%}
+        {%- assign cores_menu = 'preto,branco,esmeralda,mascavo' | split: ',' -%}
+        {%- for h in cores_menu -%}
           {%- capture hex %}{% render 'noni-color', name: h %}{% endcapture -%}
           <a href="/collections/{{ h }}"><span class="dot" style="background:{{ hex | strip }}"></span>{{ collections[h].title | default: h | capitalize }}</a>
         {%- endfor -%}
