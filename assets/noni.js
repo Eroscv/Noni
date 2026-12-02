@@ -60,7 +60,7 @@
   /* ---------- Mega menu ---------- */
   var shopBtn = $('#shopBtn'), mega = $('#mega'), top = $('#top');
   if (shopBtn && mega) {
-    shopBtn.onclick = function () { var o = !mega.classList.contains('open'); mega.classList.toggle('open', o); shopBtn.setAttribute('aria-expanded', o); };
+    shopBtn.onclick = function (e) { var o = (e.detail > 0 && matchMedia('(hover:hover)').matches) || !mega.classList.contains('open'); mega.classList.toggle('open', o); shopBtn.setAttribute('aria-expanded', o); };
     shopBtn.addEventListener('mouseenter', function () { if (matchMedia('(hover:hover)').matches) { mega.classList.add('open'); shopBtn.setAttribute('aria-expanded', 'true'); } });
     if (top) top.addEventListener('mouseleave', closeMega);
     mega.addEventListener('click', function (e) { if (e.target.closest('a')) closeMega(); });
